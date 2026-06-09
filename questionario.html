@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnostica Formativa PMI — YOU.TA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .logo-img { height: 40px; width: auto; display: block; }
+    @media (max-width: 640px) { .logo-img { height: 30px; } }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-left">
+    <a href="questionario.html">
+      <img src="assets/loghi/logo-youta.png" alt="YOU.TA" class="logo-img"
+           onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline';">
+      <span id="logoFallback" class="logo-text" style="display:none;">YOU<span>.</span>TA</span>
+    </a>
+    <div class="header-divider"></div>
+    <span class="header-subtitle">Diagnostica Formativa PMI</span>
+  </div>
+  <div class="header-badge">YOU.TA Academy · 2025</div>
+</header>
+
+<!-- Progress bar sticky -->
+<div class="progress-wrapper" id="progressWrapper">
+  <div class="progress-info">
+    <span class="progress-label" id="progressLabel">Dati Azienda</span>
+    <span class="progress-counter" id="progressCounter">Inizio</span>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill" style="width: 2%"></div>
+  </div>
+</div>
+
+<!-- Spinner overlay -->
+<div class="spinner-overlay" id="spinnerOverlay">
+  <div class="spinner"></div>
+  <p class="spinner-text">Invio in corso, attendere pochi secondi…</p>
+</div>
+
+<div class="container">
+  <div id="stepContent"></div>
+</div>
+
+<script src="js/questions-data.js"></script>
+<script src="js/questionnaire.js"></script>
+</body>
+</html>

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prova Stile DIM1 — YOU.TA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+
+    /* ===== BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0B2545;
+      --navy-mid:#0e2e56;
+      --teal:    #139A8C;
+      --white:   #ffffff;
+      --offwhite:#F4F6F9;
+      --muted:   #8899aa;
+      --border:  rgba(255,255,255,0.10);
+      --dim:     #FF7600;   /* DIM1 coral orange */
+      --dim-rgb: 255,118,0;
+      --dim-light: rgba(255,118,0,0.10);
+      --radius:  10px;
+    }
+
+    body {
+      font-family: 'Sora', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      background: #091e38;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-img {
+      height: 40px;
+      width: auto;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.15);
+    }
+
+    .header-sep {
+      width: 1px; height: 26px;
+      background: var(--border);
+    }
+
+    .header-title {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.03em;
+    }
+
+    .header-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.04em;
+    }
+
+    /* ===== PROGRESS ===== */
+    .progress-bar-wrap {
+      background: #091e38;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 28px;
+      position: sticky;
+      top: 62px;
+      z-index: 99;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .progress-step-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--dim);
+      white-space: nowrap;
+      min-width: 160px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 3px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 14%;
+      background: var(--dim);
+      border-radius: 99px;
+      transition: width 0.4s ease;
+    }
+
+    .progress-count {
+      font-size: 0.72rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
+    }
+
+    /* ===== PAGINA DIM INTRO ===== */
+
+    /* Hero image */
+    .dim-hero {
+      width: 100%;
+      height: 220px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      background-size: cover;
+      background-position: center top;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dim-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(11,37,69,0.1) 0%,
+        rgba(11,37,69,0.0) 40%,
+        rgba(11,37,69,0.6) 80%,
+        rgba(11,37,69,0.95) 100%
+      );
+    }
+
+    .dim-hero-meta {
+      position: absolute;
+      bottom: 20px;
+      left: 24px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dim-num-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--dim);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 99px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .dim-tipo-chip {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Card bianca sotto l'hero */
+    .dim-intro-card {
+      background: var(--white);
+      border-radius: 0 0 var(--radius) var(--radius);
+      padding: 32px 32px 28px;
+      color: var(--navy);
+    }
+
+    .dim-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .dim-tipo-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .dim-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .dim-desc {
+      font-size: 0.875rem;
+      color: #556;
+      line-height: 1.65;
+      border-left: 3px solid var(--dim);
+      padding-left: 14px;
+    }
+
+    .dim-icon-box {
+      flex-shrink: 0;
+      width: 88px;
+      height: 88px;
+      background: var(--dim-light);
+      border-radius: 16px;
+      border: 1.5px solid rgba(var(--dim-rgb),0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      overflow: hidden;
+    }
+
+    .dim-icon-box img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+    }
+
+    /* Importanza section */
+    .imp-section {
+      margin-top: 24px;
+      background: var(--offwhite);
+      border-left: 4px solid var(--dim);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 20px 20px 16px;
+    }
+
+    .imp-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 10px;
+    }
+
+    .imp-question {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    /* Opzioni radio */
+    .options-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border: 1.5px solid #dde3ed;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 0.875rem;
+      color: var(--navy);
+    }
+
+    .opt:hover {
+      border-color: var(--dim);
+      background: var(--dim-light);
+    }
+
+    .opt input[type="radio"] { display: none; }
+
+    .opt-radio {
+      flex-shrink: 0;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      border: 2px solid #c8d0db;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .opt-dot {
+      flex-shrink: 0;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+    }
+
+    .imp-lvl-1 { background: #CBD5E1; }
+    .imp-lvl-2 { background: #FB923C; }
+    .imp-lvl-3 { background: #FBBF24; }
+    .imp-lvl-4 { background: #16A34A; }
+
+    input[type="radio"]:checked ~ .opt-content { font-weight: 600; }
+
+    .opt:has(input:checked) {
+      border-color: var(--dim);
+      background: var(--dim-light);
+    }
+
+    .opt:has(input:checked) .opt-radio {
+      border-color: var(--dim);
+      background: var(--dim);
+    }
+
+    .opt:has(input:checked) .opt-radio::after {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: white;
+      display: block;
+    }
+
+    /* Nav buttons */
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #eef0f4;
+    }
+
+    .btn-back {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.875rem;
+      color: #8899aa;
+      cursor: pointer;
+      padding: 10px 0;
+    }
+
+    .btn-back:hover { color: var(--navy); }
+
+    .btn-next {
+      background: var(--dim);
+      color: white;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 13px 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: all 0.18s;
+      box-shadow: 0 4px 16px rgba(var(--dim-rgb),0.35);
+    }
+
+    .btn-next:hover {
+      filter: brightness(0.9);
+      transform: translateY(-1px);
+    }
+
+    /* ===== PAGINA DOMANDA SINGOLA ===== */
+
+    .q-page {
+      margin-top: 24px;
+    }
+
+    /* Strip top con identità DIM */
+    .dim-strip {
+      background: #0e2e56;
+      border: 1px solid var(--border);
+      border-radius: var(--radius) var(--radius) 0 0;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .strip-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .strip-icon {
+      width: 52px; height: 52px;
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(var(--dim-rgb),0.35);
+      border-radius: 11px;
+      padding: 3px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .strip-icon img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+    }
+
+    .strip-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .strip-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .strip-tipo {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .strip-counter {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Card bianca con la domanda */
+    .q-card {
+      background: var(--white);
+      border-radius: 0 0 var(--radius) var(--radius);
+      overflow: hidden;
+    }
+
+    /* Numerone Q + testo domanda */
+    .q-head {
+      padding: 28px 28px 20px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      border-bottom: 1px solid #eef0f4;
+    }
+
+    .q-num {
+      flex-shrink: 0;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--dim);
+      color: white;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .q-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.45;
+    }
+
+    /* Opzioni risposta */
+    .q-options { padding: 20px 28px; display: flex; flex-direction: column; gap: 0; }
+
+    .q-opt {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid #f0f2f5;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .q-opt:last-child { border-bottom: none; }
+    .q-opt:hover { background: var(--offwhite); margin: 0 -28px; padding: 16px 28px; }
+
+    .q-opt input[type="radio"] { display: none; }
+
+    .q-opt-radio {
+      flex-shrink: 0;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      border: 2px solid #c8d0db;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .q-opt:has(input:checked) .q-opt-radio {
+      border-color: var(--dim);
+      background: var(--dim);
+    }
+
+    .q-opt:has(input:checked) .q-opt-radio::after {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: white;
+      display: block;
+    }
+
+    .stage-dot {
+      flex-shrink: 0;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+
+    .s1 { background: #DC2626; }
+    .s2 { background: #D97706; }
+    .s3 { background: #059669; }
+    .s4 { background: #2563EB; }
+
+    .q-opt-text {
+      flex: 1;
+      font-size: 0.875rem;
+      color: #334;
+      line-height: 1.45;
+    }
+
+    .q-opt:has(input:checked) .q-opt-text {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* Nav interna alla card */
+    .q-nav {
+      padding: 16px 28px 24px;
+      border-top: 1px solid #eef0f4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ===== ETICHETTE DI NAVIGAZIONE PAGINE ===== */
+    .page-label {
+      text-align: center;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      margin-top: 40px;
+    }
+
+    .page-label:first-child { margin-top: 0; }
+
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-left">
+    <img src="assets/loghi/logo-youta.png" alt="YOU.TA" class="logo-img">
+    <div class="header-sep"></div>
+    <span class="header-title">Diagnostica Formativa PMI</span>
+  </div>
+  <span class="header-badge">YOU.TA Academy · 2025</span>
+</header>
+
+<!-- PROGRESS -->
+<div class="progress-bar-wrap">
+  <span class="progress-step-label">DIM 1 — Persone</span>
+  <div class="progress-track">
+    <div class="progress-fill"></div>
+  </div>
+  <span class="progress-count">Domanda 1 di 5</span>
+</div>
+
+<div class="container">
+
+  <!-- ==================== PAGINA INTRO DIM1 ==================== -->
+  <p class="page-label">↓ Pagina intro DIM1 (con immagine + importanza)</p>
+
+  <div>
+    <!-- Hero -->
+    <div class="dim-hero" style="background-image: url('assets/dim/dim1.png')">
+      <div class="dim-hero-meta">
+        <span class="dim-num-chip">DIM 1 di 8</span>
+        <span class="dim-tipo-chip">Interna</span>
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="dim-intro-card">
+      <div class="dim-card-top">
+        <div style="flex:1">
+          <div class="dim-tipo-pill">● Dimensione Interna</div>
+          <h2 class="dim-title">Persone — Attrarre,<br>Sviluppare e Trattenere</h2>
+          <p class="dim-desc">
+            Trovare le persone giuste, farle crescere e convincerle a restare è diventata
+            una delle sfide più concrete per le PMI italiane. Il mercato del lavoro è cambiato:
+            i candidati hanno più scelte, le aspettative sono diverse.
+          </p>
+        </div>
+        <div class="dim-icon-box">
+          <img src="assets/loghi/logo1.png" alt="Persone">
+        </div>
+      </div>
+
+      <!-- Importanza -->
+      <div class="imp-section">
+        <div class="imp-label">Importanza Strategica · Domanda 1 di 5</div>
+        <p class="imp-question">Quanto consideri strategico migliorare la capacità di attrarre, sviluppare e trattenere le persone nei prossimi 2-3 anni?</p>
+
+        <div class="options-list">
+          <label class="opt">
+            <input type="radio" name="imp" value="A1">
+            <span class="opt-radio"></span>
+            <span class="opt-dot imp-lvl-1"></span>
+            <span class="opt-content">Non è una priorità per noi in questo momento</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="imp" value="A2">
+            <span class="opt-radio"></span>
+            <span class="opt-dot imp-lvl-2"></span>
+            <span class="opt-content">È un tema rilevante ma non urgente</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="imp" value="A3">
+            <span class="opt-radio"></span>
+            <span class="opt-dot imp-lvl-3"></span>
+            <span class="opt-content">È importante e ci stiamo pensando</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="imp" value="A4">
+            <span class="opt-radio"></span>
+            <span class="opt-dot imp-lvl-4"></span>
+            <span class="opt-content">È una priorità strategica per noi</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn-back">← Indietro</button>
+        <button class="btn-next">Avanti →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGINA DOMANDA SINGOLA ==================== -->
+  <p class="page-label">↓ Pagina domanda singola Q1 (con strip in cima)</p>
+
+  <div class="q-page">
+    <!-- Strip DIM -->
+    <div class="dim-strip">
+      <div class="strip-left">
+        <div class="strip-icon">
+          <img src="assets/loghi/logo1.png" alt="DIM1">
+        </div>
+        <div class="strip-info">
+          <span class="strip-name">DIM 1 — Persone</span>
+          <span class="strip-tipo">Interna</span>
+        </div>
+      </div>
+      <span class="strip-counter">Domanda 2 di 5</span>
+    </div>
+
+    <!-- Card domanda -->
+    <div class="q-card">
+      <div class="q-head">
+        <div class="q-num">Q1</div>
+        <p class="q-text">Quando pensate a come trovare nuove persone da inserire in azienda, quale affermazione descrive meglio la vostra situazione?</p>
+      </div>
+
+      <div class="q-options">
+        <label class="q-opt">
+          <input type="radio" name="q1" value="A1">
+          <span class="q-opt-radio"></span>
+          <span class="stage-dot s1"></span>
+          <span class="q-opt-text">Assumiamo quando è urgente, principalmente tramite passaparola, senza un processo definito</span>
+        </label>
+        <label class="q-opt">
+          <input type="radio" name="q1" value="A2">
+          <span class="q-opt-radio"></span>
+          <span class="stage-dot s2"></span>
+          <span class="q-opt-text">Abbiamo qualche canale abituale ma non abbiamo un vero metodo per valutare i candidati</span>
+        </label>
+        <label class="q-opt">
+          <input type="radio" name="q1" value="A3">
+          <span class="q-opt-radio"></span>
+          <span class="stage-dot s3"></span>
+          <span class="q-opt-text">Abbiamo un processo di selezione strutturato e sappiamo dove e come cercare le persone che ci servono</span>
+        </label>
+        <label class="q-opt">
+          <input type="radio" name="q1" value="A4">
+          <span class="q-opt-radio"></span>
+          <span class="stage-dot s4"></span>
+          <span class="q-opt-text">Gestiamo il recruiting con strumenti e dati, misuriamo i risultati e confrontiamo le nostre pratiche con il mercato</span>
+        </label>
+      </div>
+
+      <div class="q-nav">
+        <button class="btn-back">← Indietro</button>
+        <button class="btn-next">Avanti →</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

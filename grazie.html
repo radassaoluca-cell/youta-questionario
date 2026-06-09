@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grazie! — YOU.TA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .logo-img { height: 40px; width: auto; display: block; }
+    @media (max-width: 640px) { .logo-img { height: 30px; } }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-left">
+    <a href="questionario.html">
+      <img src="assets/loghi/logo-youta.png" alt="YOU.TA" class="logo-img"
+           onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline';">
+      <span id="logoFallback" class="logo-text" style="display:none;">YOU<span>.</span>TA</span>
+    </a>
+    <div class="header-divider"></div>
+    <span class="header-subtitle">Diagnostica Formativa PMI</span>
+  </div>
+  <div class="header-badge">YOU.TA Academy · 2025</div>
+</header>
+
+<main>
+  <div class="grazie-container">
+    <div class="grazie-icon">✅</div>
+    <h1>Questionario completato!</h1>
+    <p><strong>Le tue risposte sono state registrate con successo.</strong></p>
+    <p style="margin-top: 8px; color: var(--text-muted)">
+      Il team YOU.TA elaborerà il tuo profilo diagnostico e ti fornirà
+      le raccomandazioni formative personalizzate in base alle priorità emerse.
+    </p>
+
+    <div style="background: var(--accent-light); border: 1px solid rgba(0,147,84,0.2);
+                border-left: 4px solid var(--accent); border-radius: var(--radius);
+                padding: 24px; margin: 32px 0; text-align: left;">
+      <p style="font-size: 0.875rem; font-weight: 700; color: var(--accent-dark); margin-bottom: 12px;">
+        📋 Cosa succede ora
+      </p>
+      <ul style="list-style: none; padding: 0;">
+        <li style="font-size: 0.875rem; color: var(--text); padding: 9px 0;
+                   border-bottom: 1px solid rgba(0,147,84,0.12); display:flex; gap:10px; align-items:flex-start;">
+          <span style="color:var(--accent); font-weight:700; flex-shrink:0;">✓</span>
+          Le tue risposte vengono elaborate dal sistema di scoring su 86 moduli formativi
+        </li>
+        <li style="font-size: 0.875rem; color: var(--text); padding: 9px 0;
+                   border-bottom: 1px solid rgba(0,147,84,0.12); display:flex; gap:10px; align-items:flex-start;">
+          <span style="color:var(--accent); font-weight:700; flex-shrink:0;">✓</span>
+          I moduli vengono ordinati per priorità in base alla tua situazione specifica
+        </li>
+        <li style="font-size: 0.875rem; color: var(--text); padding: 9px 0;
+                   display:flex; gap:10px; align-items:flex-start;">
+          <span style="color:var(--accent); font-weight:700; flex-shrink:0;">✓</span>
+          Il team YOU.TA ti contatterà con il profilo formativo personalizzato
+        </li>
+      </ul>
+    </div>
+
+    <p style="font-size: 0.82rem; color: var(--text-muted)">
+      <strong>YOU.TA Academy</strong> &nbsp;·&nbsp; Diagnostica Formativa PMI
+    </p>
+  </div>
+</main>
+
+</body>
+</html>
